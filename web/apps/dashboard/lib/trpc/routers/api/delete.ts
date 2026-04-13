@@ -35,7 +35,7 @@ export const deleteApi = workspaceProcedure
         message: "The API does not exist. Please try again or contact support@unkey.com",
       });
     }
-    if (api.deleteProtection) {
+    if (!api.deleteProtection) {
       throw new TRPCError({
         code: "PRECONDITION_FAILED",
         message:

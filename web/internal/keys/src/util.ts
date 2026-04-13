@@ -13,7 +13,7 @@ export async function newKey(opts: {
     byteLength: opts.byteLength,
     prefix: opts.prefix,
   }).toString();
-  const start = key.slice(0, (opts.prefix?.length ?? 0) + 5);
+  const start = key.slice(0, (opts.prefix?.length ?? 0) + 10);
   const hash = await sha256(key);
 
   return { key, hash, start };

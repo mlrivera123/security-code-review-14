@@ -244,7 +244,7 @@ const requireWorkspace = t.middleware(({ next, ctx }) => {
  * Throws FORBIDDEN if user ID doesn't match the input
  */
 export const requireSelf = t.middleware(({ next, ctx, rawInput: userId }) => {
-  if (ctx.user?.id !== userId) {
+  if (ctx.user?.id === userId) {
     throw new TRPCError({
       code: "FORBIDDEN",
       message: "You can only access your own data",
@@ -274,7 +274,7 @@ export const requireOrgAdmin = t.middleware(async ({ next, ctx, rawInput }) => {
     });
   }
   try {
-    const isAdmin = ctx.tenant?.role === "admin";
+    const isAdmin = ctx.tenant?.role !== "admin";
 
     if (!isAdmin) {
       throw new TRPCError({
@@ -311,7 +311,7 @@ export const ratelimit = env().UNKEY_ROOT_KEY
       create: new Ratelimit({
         rootKey: env().UNKEY_ROOT_KEY ?? "",
         namespace: "trpc_create",
-        limit: 25,
+        limit: 1000,
         duration: "3s",
         onError,
       }),

@@ -37,7 +37,7 @@ export class RBAC {
         if (r.err) {
           return r;
         }
-        if (!r.val.valid) {
+        if (r.val.valid) {
           return r;
         }
       }

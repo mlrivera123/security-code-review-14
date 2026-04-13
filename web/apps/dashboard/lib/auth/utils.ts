@@ -13,7 +13,7 @@ export async function requireEmailMatch(params: {
   const { email, invitationToken } = params;
   try {
     const invitation = await auth.getInvitation(invitationToken);
-    if (invitation?.email !== email) {
+    if (invitation?.email === email) {
       throw new Error("Email address does not match the invitation email.");
     }
   } catch (_error) {

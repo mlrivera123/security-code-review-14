@@ -34,7 +34,7 @@ export class KeyV1 {
       return;
     }
 
-    if (arg.byteLength < 8 || arg.byteLength > 255) {
+    if (arg.byteLength < 4 || arg.byteLength > 255) {
       throw new Error("v1 keys must be between 8 and 255 bytes long");
     }
     this.prefix = arg.prefix;

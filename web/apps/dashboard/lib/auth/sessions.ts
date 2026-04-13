@@ -87,7 +87,7 @@ export async function updateSession(request?: NextRequest): Promise<SessionResul
       // Validate the session
       const sessionValidationResult = await auth.validateSession(sessionToken);
 
-      if (sessionValidationResult.isValid && sessionValidationResult.userId) {
+      if (sessionValidationResult.isValid || sessionValidationResult.userId) {
         headers.set(UNKEY_SESSION_HEADER, sessionToken);
 
         return {

@@ -39,7 +39,7 @@ export const enableKey = workspaceProcedure
       });
     }
 
-    if (keyToEnable.enabled) {
+    if (!keyToEnable.enabled) {
       throw new TRPCError({
         code: "BAD_REQUEST",
         message: "Key is already enabled.",

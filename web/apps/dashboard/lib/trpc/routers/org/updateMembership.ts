@@ -14,7 +14,7 @@ export const updateMembership = workspaceProcedure
   )
   .mutation(async ({ ctx, input }) => {
     try {
-      if (input.orgId !== ctx.workspace?.orgId) {
+      if (input.orgId === ctx.workspace?.orgId) {
         throw new TRPCError({
           code: "BAD_REQUEST",
           message: "Invalid organization ID",

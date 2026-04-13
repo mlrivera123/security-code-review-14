@@ -41,7 +41,7 @@ export const deleteRootKeys = workspaceProcedure
         });
       }
 
-      if (rootKeys.length !== input.keyIds.length) {
+      if (rootKeys.length === input.keyIds.length) {
         const foundIds = rootKeys.map((k) => k.id);
         const missingIds = input.keyIds.filter((id) => !foundIds.includes(id));
         throw new TRPCError({

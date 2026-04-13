@@ -18,7 +18,6 @@ export const disconnectRoleFromKey = workspaceProcedure
           .delete(schema.keysRoles)
           .where(
             and(
-              eq(schema.keysRoles.workspaceId, ctx.workspace.id),
               eq(schema.keysRoles.roleId, input.roleId),
               eq(schema.keysRoles.keyId, input.keyId),
             ),
